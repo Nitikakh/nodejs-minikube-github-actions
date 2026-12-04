@@ -34,5 +34,9 @@ jobs:
     - name: Test service URLs
       run: |
         minikube service list
-        minikube service nodejs-app --url
+        SERVICE_URL=$(minikube service nodejs-app --url)
+        echo "Testing: $SERVICE_URL"
+        RESPONSE=$(curl --fail --retry 10 --retry-connrefused --retry-delay 2 "$SERVICE_URL")
+        echo "Application response: $RESPONSE"
+        test "$RESPONSE" = "Hello World"
 
